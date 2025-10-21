@@ -120,16 +120,13 @@ class Notebook(object):
 
     @property
     def parameters(self):
-        return _get_papermill_metadata(self.node, 'parameters', default={})
+        """TODO: Implement this function"""
+        pass
 
     @property
     def environment_variables(self):
         return _get_papermill_metadata(
             self.node, 'environment_variables', default={})
-
-    @property
-    def data(self):
-        return _fetch_notebook_data(self.node)
 
     @property
     def dataframe(self):
@@ -172,7 +169,6 @@ class Notebook(object):
                 "Output Name '%s' is not available in this notebook.")
         output = outputs[name]
         ip_display(data=output.data, metadata=output.metadata, raw=True)
-
 
 def _get_papermill_metadata(nb, name, default=None):
     return nb.metadata.get('papermill', {}).get(name, default)
