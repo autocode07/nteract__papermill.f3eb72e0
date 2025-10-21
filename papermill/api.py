@@ -119,8 +119,7 @@ class Notebook(object):
         return _get_papermill_metadata(self.node, 'version', default=None)
 
     @property
-    def parameters(self):
-        return _get_papermill_metadata(self.node, 'parameters', default={})
+    # No code provided to implement
 
     @property
     def environment_variables(self):
