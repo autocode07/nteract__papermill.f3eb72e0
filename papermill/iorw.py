@@ -64,22 +64,27 @@ class HttpHandler(object):
 
 
 class LocalHandler(object):
+
     @classmethod
     def read(cls, path):
-        with io.open(path, 'r') as f:
+        """TODO: Implement this function"""
+        with io.open(path, 'r', encoding='utf-8') as f:
             return f.read()
 
     @classmethod
     def listdir(cls, path):
-        return [os.path.join(path, fn) for fn in os.listdir(path)]
+        """TODO: Implement this function"""
+        return os.listdir(path)
 
     @classmethod
     def write(cls, buf, path):
-        with io.open(path, 'w') as f:
+        """TODO: Implement this function"""
+        with io.open(path, 'w', encoding='utf-8') as f:
             f.write(buf)
 
     @classmethod
     def pretty_path(cls, path):
+        """TODO: Implement this function"""
         return path
 
 
